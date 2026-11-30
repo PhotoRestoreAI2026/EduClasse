@@ -83,6 +83,15 @@ class BaseDeDonnees {
     synchronise INTEGER DEFAULT 0
   )
 ''');
+        await db.execute('''
+  CREATE TABLE annonces (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titre TEXT NOT NULL,
+    message TEXT NOT NULL,
+    date TEXT NOT NULL,
+    synchronise INTEGER DEFAULT 0
+  )
+''');
       },
     );
 
