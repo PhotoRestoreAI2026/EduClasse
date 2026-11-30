@@ -21,6 +21,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Creer la cle de signature
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v \
+            -keystore "$HOME/.android/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Installer Flutter
         uses: subosito/flutter-action@v2
         with:
