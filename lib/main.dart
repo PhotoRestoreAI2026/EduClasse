@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'pages/classes_page.dart';
 import 'pages/eleves_page.dart';
 
 void main() {
@@ -45,6 +46,15 @@ class AccueilPage extends StatelessWidget {
 
   void ouvrirModule(BuildContext context, String nom) {
     if (nom == 'Élèves') {
+     if (nom == 'Classes') {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const ClassesPage(),
+    ),
+  );
+  return;
+     }
       Navigator.push(
         context,
         MaterialPageRoute(
