@@ -91,8 +91,8 @@ class BaseDeDonnees {
     date TEXT NOT NULL,
     synchronise INTEGER DEFAULT 0
   )
-''');
-        await db.execute('''
+''')
+          await db.execute('''
   CREATE TABLE appels_parents (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     matriculeEleve TEXT NOT NULL,
@@ -102,6 +102,7 @@ class BaseDeDonnees {
     date TEXT NOT NULL,
     synchronise INTEGER DEFAULT 0
   )
+        
 ''');
       },
     );
