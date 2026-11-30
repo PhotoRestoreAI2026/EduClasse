@@ -92,6 +92,17 @@ class BaseDeDonnees {
     synchronise INTEGER DEFAULT 0
   )
 ''');
+        await db.execute('''
+  CREATE TABLE appels_parents (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    matriculeEleve TEXT NOT NULL,
+    telephone TEXT,
+    motif TEXT NOT NULL,
+    compteRendu TEXT,
+    date TEXT NOT NULL,
+    synchronise INTEGER DEFAULT 0
+  )
+''');
       },
     );
 
