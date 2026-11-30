@@ -10,6 +10,7 @@ import 'pages/enseignants_page.dart';
 import 'pages/annonces_page.dart';
 import 'pages/appel_parents_page.dart';
 import 'pages/bulletins_page.dart';
+import 'pages/gestion_administrateurs_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -74,6 +75,8 @@ class AccueilPage extends StatelessWidget {
       page = const AnnoncesPage();
     } else if (nom == 'Appel des parents') {
       page = const AppelParentsPage();
+    } else if (nom == 'Gestion des administrateurs') {
+      page = const GestionAdministrateursPage();
     }
 
     if (page != null) {
