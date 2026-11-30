@@ -6,6 +6,7 @@ import 'pages/presences_page.dart';
 import 'pages/absences_page.dart';
 import 'pages/notes_page.dart';
 import 'pages/enseignants_page.dart';
+import 'pages/annonces_page.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const EduClasseApp());
@@ -54,7 +55,16 @@ class AccueilPage extends StatelessWidget {
      if (nom == 'Absences') {
   if (nom == 'Notes') {
   if (nom == 'Enseignants') {
+  if (nom == 'Annonces') {
   Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const AnnoncesPage(),
+    ),
+  );
+  return;
+  }
+    Navigator.push(
     context,
     MaterialPageRoute(
       builder: (context) => const EnseignantsPage(),
