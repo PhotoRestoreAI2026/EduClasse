@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+
 import 'pages/classes_page.dart';
 import 'pages/eleves_page.dart';
 import 'pages/presences_page.dart';
@@ -9,6 +10,7 @@ import 'pages/enseignants_page.dart';
 import 'pages/annonces_page.dart';
 import 'pages/appel_parents_page.dart';
 import 'pages/bulletins_page.dart';
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const EduClasseApp());
@@ -47,95 +49,47 @@ class AccueilPage extends StatelessWidget {
     ('Enseignants', Icons.school_outlined),
     ('Annonces', Icons.campaign_outlined),
     ('Appel des parents', Icons.call_outlined),
-    ('Gestion des administrateurs', Icons.admin_panel_settings_outlined),
+    ('Gestion des administrateurs',
+      Icons.admin_panel_settings_outlined),
   ];
 
   void ouvrirModule(BuildContext context, String nom) {
+    Widget? page;
+
     if (nom == 'Élèves') {
-     if (nom == 'Classes') {
-     if (nom == 'Présences') {
-     if (nom == 'Absences') {
-  if (nom == 'Notes') {
-  if (nom == 'Bulletins') {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const BulletinsPage(),
-    ),
-  );
-  return;
-  }
-    if (nom == 'Enseignants') {
-  if (nom == 'Annonces') {
-  if (nom == 'Appel des parents') {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const AppelParentsPage(),
-    ),
-  );
-  return;
-  }
-    Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const AnnoncesPage(),
-    ),
-  );
-  return;
-  }
-    Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const EnseignantsPage(),
-    ),
-  );
-  return;
-  }
-    Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const NotesPage(),
-    ),
-  );
-  return;
-  }
-       Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const AbsencesPage(),
-    ),
-  );
-  return;
-  }
-      Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const PresencesPage(),
-    ),
-  );
-  return;
-  }
-       Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const ClassesPage(),
-    ),
-  );
-  return;
-     }
+      page = const ElevesPage();
+    } else if (nom == 'Classes') {
+      page = const ClassesPage();
+    } else if (nom == 'Présences') {
+      page = const PresencesPage();
+    } else if (nom == 'Absences') {
+      page = const AbsencesPage();
+    } else if (nom == 'Notes') {
+      page = const NotesPage();
+    } else if (nom == 'Bulletins') {
+      page = const BulletinsPage();
+    } else if (nom == 'Enseignants') {
+      page = const EnseignantsPage();
+    } else if (nom == 'Annonces') {
+      page = const AnnoncesPage();
+    } else if (nom == 'Appel des parents') {
+      page = const AppelParentsPage();
+    }
+
+    if (page != null) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => const ElevesPage(),
+          builder: (context) => page!,
         ),
       );
-      return;
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('$nom : module en préparation'),
+        ),
+      );
     }
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$nom : module en préparation')),
-    );
   }
 
   @override
@@ -197,14 +151,18 @@ class AccueilPage extends StatelessWidget {
           const SizedBox(height: 24),
           const Text(
             'Modules de gestion',
-            style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 19,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 14),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: modules.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate:
+                const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
@@ -212,6 +170,7 @@ class AccueilPage extends StatelessWidget {
             ),
             itemBuilder: (context, index) {
               final module = modules[index];
+
               return Card(
                 elevation: 1,
                 color: Colors.white,
@@ -220,7 +179,8 @@ class AccueilPage extends StatelessWidget {
                 ),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(15),
-                  onTap: () => ouvrirModule(context, module.$1),
+                  onTap: () =>
+                      ouvrirModule(context, module.$1),
                   child: Padding(
                     padding: const EdgeInsets.all(12),
                     child: Column(
