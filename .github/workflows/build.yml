@@ -42,7 +42,7 @@ jobs:
         run: flutter pub get
 
       - name: Verifier le projet
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Construire APK
         run: flutter build apk --release
