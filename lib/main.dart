@@ -8,6 +8,7 @@ import 'pages/notes_page.dart';
 import 'pages/enseignants_page.dart';
 import 'pages/annonces_page.dart';
 import 'pages/appel_parents_page.dart';
+import 'pages/bulletins_page.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const EduClasseApp());
@@ -55,7 +56,16 @@ class AccueilPage extends StatelessWidget {
      if (nom == 'Présences') {
      if (nom == 'Absences') {
   if (nom == 'Notes') {
-  if (nom == 'Enseignants') {
+  if (nom == 'Bulletins') {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const BulletinsPage(),
+    ),
+  );
+  return;
+  }
+    if (nom == 'Enseignants') {
   if (nom == 'Annonces') {
   if (nom == 'Appel des parents') {
   Navigator.push(
