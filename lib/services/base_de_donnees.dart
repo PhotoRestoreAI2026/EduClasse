@@ -72,6 +72,17 @@ class BaseDeDonnees {
             synchronise INTEGER DEFAULT 0
           )
         ''');
+      await db.execute('''
+  CREATE TABLE enseignants (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    prenom TEXT NOT NULL,
+    telephone TEXT,
+    matieres TEXT,
+    classes TEXT,
+    synchronise INTEGER DEFAULT 0
+  )
+''');
       },
     );
 
