@@ -110,7 +110,7 @@ class _EnseignantsPageState extends State<EnseignantsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Gestion des professeurs'),
+        title: const Text('Gestion des enseignants'),
         backgroundColor: const Color(0xFF174A83),
         foregroundColor: Colors.white,
       ),
