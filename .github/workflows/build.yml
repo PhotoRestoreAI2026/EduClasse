@@ -33,7 +33,7 @@ jobs:
           cp /tmp/android_template/android/gradlew android/
           cp /tmp/android_template/android/gradlew.bat android/
           cp /tmp/android_template/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/
-          cp /tmp/android_template/android/build.gradle android/
+          cp /tmp/android_template/android/build.gradle.kts android/
           cp /tmp/android_template/android/gradle.properties android/
           cp -r /tmp/android_template/android/app/src/main/res android/app/src/main/
           chmod +x android/gradlew
