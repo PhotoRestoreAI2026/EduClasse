@@ -27,6 +27,17 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Generer les fichiers Android manquants
+        run: |
+          flutter create --platforms=android --org com.educlasse --project-name app /tmp/android_template
+          cp /tmp/android_template/android/gradlew android/
+          cp /tmp/android_template/android/gradlew.bat android/
+          cp /tmp/android_template/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/
+          cp /tmp/android_template/android/build.gradle android/
+          cp /tmp/android_template/android/gradle.properties android/
+          cp -r /tmp/android_template/android/app/src/main/res android/app/src/main/
+          chmod +x android/gradlew
+
       - name: Installer les dependances
         run: flutter pub get
 
