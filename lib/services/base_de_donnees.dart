@@ -5,6 +5,22 @@ import 'package:path/path.dart';
 class BaseDeDonnees {
   static Database? _database;
 
+  static Future<void> _creerTableAdministrateurs(
+    Database db,
+  ) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS administrateurs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nom TEXT NOT NULL,
+        prenom TEXT NOT NULL,
+        telephone TEXT,
+        email TEXT,
+        role TEXT NOT NULL,
+        actif INTEGER DEFAULT 1
+      )
+    ''');
+  }
+
   static Future<Database> get database async {
     if (_database != null) return _database!;
 
@@ -15,7 +31,7 @@ class BaseDeDonnees {
 
     _database = await openDatabase(
       chemin,
-      version: 1,
+      version: 2,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE eleves (
@@ -106,6 +122,13 @@ class BaseDeDonnees {
             synchronise INTEGER DEFAULT 0
           )
         ''');
+
+        await _creerTableAdministrateurs(db);
+      },
+      onUpgrade: (db, ancienneVersion, nouvelleVersion) async {
+        if (ancienneVersion < 2) {
+          await _creerTableAdministrateurs(db);
+        }
       },
     );
 
