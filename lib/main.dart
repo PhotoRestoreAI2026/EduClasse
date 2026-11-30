@@ -1,7 +1,9 @@
 
 import 'package:flutter/material.dart';
+import 'pages/eleves_page.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const EduClasseApp());
 }
 
@@ -40,6 +42,22 @@ class AccueilPage extends StatelessWidget {
     ('Appel des parents', Icons.call_outlined),
     ('Gestion des administrateurs', Icons.admin_panel_settings_outlined),
   ];
+
+  void ouvrirModule(BuildContext context, String nom) {
+    if (nom == 'Élèves') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const ElevesPage(),
+        ),
+      );
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('$nom : module en préparation')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +107,7 @@ class AccueilPage extends StatelessWidget {
                     Icon(Icons.cloud_done, color: Colors.white),
                     SizedBox(width: 8),
                     Text(
-                      'Mode hors ligne disponible',
+                      'Fonctionnement en ligne et hors ligne',
                       style: TextStyle(color: Colors.white),
                     ),
                   ],
@@ -123,13 +141,7 @@ class AccueilPage extends StatelessWidget {
                 ),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(15),
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('${module.$1} : module en préparation'),
-                      ),
-                    );
-                  },
+                  onTap: () => ouvrirModule(context, module.$1),
                   child: Padding(
                     padding: const EdgeInsets.all(12),
                     child: Column(
